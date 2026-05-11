@@ -154,3 +154,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   lifeTime: 3
+  hitEffectPrefab: {fileID: 7067319602066220136, guid: e9fac2e2bdeadc94a86666832ef04276, type: 3}

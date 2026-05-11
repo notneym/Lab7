@@ -3,6 +3,7 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     [SerializeField] private float lifeTime = 3f;
+    [SerializeField] private GameObject hitEffectPrefab;
 
     private Vector3 direction;
     private float speed;
@@ -13,12 +14,10 @@ public class Projectile : MonoBehaviour
     {
         direction = targetPoint - transform.position;
         direction.y = 0f;
-
         direction = direction.normalized;
 
         speed = projectileSpeed;
         damage = projectileDamage;
-
         initialized = true;
 
         Destroy(gameObject, lifeTime);
@@ -40,6 +39,9 @@ public class Projectile : MonoBehaviour
             return;
 
         enemy.TakeDamage(damage);
+
+        if (hitEffectPrefab != null)
+            Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
 
         Destroy(gameObject);
     }

@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private int maxHealth = 3;
+    [SerializeField] private GameObject deathEffectPrefab;
 
     private int currentHealth;
 
@@ -17,6 +18,9 @@ public class EnemyHealth : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            if (deathEffectPrefab != null)
+                Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
+
             GameManager gameManager = FindFirstObjectByType<GameManager>();
 
             if (gameManager != null)
